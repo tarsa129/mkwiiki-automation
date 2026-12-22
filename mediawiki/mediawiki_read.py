@@ -1,5 +1,6 @@
 # The purpose of this file to is read mediawiki building blocks / text and return the raw mediawiki structure.
 # More or less a wrapper for wikitextparser, with some functions having extra searching criteria added.
+import re
 
 import wikitextparser as wtparser
 from wikitextparser import Table, WikiLink, WikiText, Template, Parameter, Section, WikiList, ExternalLink
@@ -11,8 +12,11 @@ def clean_text(text) -> str:
     return wtparser.parse(text).plain_text()
 
 def get_table(text, caption=None):
-    if not isinstance(text, WikiText):
-        text = wtparser.parse(text)
+    table_string = str(text)
+    table_string = re.sub(r'rowspan=(\d+)!', r'rowspan=\1|', table_string)
+    table_string = re.sub(r'rowspan=(\d+) ', r'rowspan=\1| ', table_string)
+    text = wtparser.parse(table_string)
+
     tables_list = text.tables
     if len(tables_list) == 0:
         raise RuntimeError("Page has no tables")
