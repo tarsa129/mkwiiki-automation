@@ -80,7 +80,7 @@ def edit_initial_line(section_text, track_type):
     if section_text.startswith(correct_initial_line):
         return None
 
-    distribution_type_search = "\[\[([A-Za-z ]{0,15} ?[dD]istribution)s?]]s?"
+    distribution_type_search = r"\[\[([A-Za-z ]{0,15} ?[dD]istribution)s?]]s?"
     initial_line_re_string = "^" + DISTRIBUTION_SECTION_INITIAL_LINE_BASE.format(distribution_type_search)
     initial_line_re = re.search(initial_line_re_string, section_text)
 
